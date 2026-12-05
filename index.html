@@ -29,17 +29,15 @@
     <header class="bg-dlrg-yellow shadow-md border-b-4 border-dlrg-red sticky top-0 z-40">
         <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <img src="dlrg-logo.png" 
-                     alt="DLRG Logo" 
-                     class="h-12 w-auto object-contain" />
+                <img src="dlrg-logo.png" alt="DLRG Logo" class="h-12 w-auto object-contain" />
                 <div>
                     <h1 class="font-extrabold text-lg sm:text-xl text-black leading-tight">DLRG Weibersbrunn</h1>
                     <p class="text-xs font-semibold text-slate-800">Lakefleisch-Fest • 28.12.2026</p>
                 </div>
             </div>
-            
-            <button id="toggleAdminBtn" onclick="handleHeaderBtnClick()" class="flex items-center space-x-1 bg-dlrg-red hover:bg-dlrg-darkred text-white text-xs font-bold py-2 px-3 rounded-lg shadow transition">
-                <span id="adminBtnText">🔒 Helfer-Area</span>
+
+            <button id="headerBtn" class="flex items-center space-x-1 bg-dlrg-red hover:bg-dlrg-darkred text-white text-xs font-bold py-2 px-3 rounded-lg shadow transition">
+                <span id="headerBtnText">🔒 Helfer-Area</span>
             </button>
         </div>
     </header>
@@ -53,13 +51,11 @@
             <!-- Welcome Banner -->
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
                 <div class="flex items-start space-x-4">
-                    <div class="p-3 bg-red-100 text-dlrg-red rounded-xl hidden sm:block text-2xl">
-                        🔥
-                    </div>
+                    <div class="p-3 bg-red-100 text-dlrg-red rounded-xl hidden sm:block text-2xl">🔥</div>
                     <div>
                         <h2 class="text-xl font-bold text-slate-900 mb-1">Lakefleisch-Vorbestellung</h2>
                         <p class="text-slate-600 text-sm">
-                            Sichern Sie sich Ihre Portionen für unser traditionelles Fest am <strong>28. Dezember 2026</strong>. 
+                            Sichern Sie sich Ihre Portionen für unser traditionelles Fest am <strong>28. Dezember 2026</strong>.
                             Wählen Sie einfach Ihre Wunsch-Uhrzeit aus. Bezahlt wird direkt bei der Abholung vor Ort!
                         </p>
                     </div>
@@ -68,37 +64,33 @@
 
             <!-- Bestätigungsmeldung -->
             <div id="confirmationCard" class="hidden bg-green-50 border-2 border-green-500 rounded-2xl p-6 shadow-md text-center space-y-3">
-                <div class="inline-flex items-center justify-center w-12 h-12 bg-green-100 text-green-600 rounded-full mb-1 text-2xl font-bold">
-                    ✓
-                </div>
+                <div class="inline-flex items-center justify-center w-12 h-12 bg-green-100 text-green-600 rounded-full mb-1 text-2xl font-bold">✓</div>
                 <h3 class="text-2xl font-bold text-green-900">Reservierung erfolgreich!</h3>
                 <p class="text-slate-700 text-sm">Vielen Dank für Ihre Vorbestellung. Wir haben Ihre Daten aufgenommen:</p>
-                
-                <div id="resSummary" class="bg-white border border-green-200 rounded-xl p-4 text-slate-800 text-sm font-medium shadow-inner max-w-md mx-auto"></div>
-                
+
+                <div id="resSummary" class="bg-white border border-green-200 rounded-xl p-4 text-slate-800 text-sm font-medium shadow-inner max-w-md mx-auto space-y-1"></div>
+
                 <p class="text-xs text-slate-500 mt-2">Sie können die Seite nun schließen oder eine weitere Bestellung aufgeben.</p>
 
-                <button onclick="resetOrderForm()" class="mt-2 inline-flex items-center text-xs font-semibold text-slate-600 hover:text-slate-900 underline">
+                <button id="newOrderBtn" class="mt-2 inline-flex items-center text-xs font-semibold text-slate-600 hover:text-slate-900 underline">
                     Weitere Bestellung aufgeben
                 </button>
             </div>
 
             <!-- Reservierungs-Formular -->
-            <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+            <form id="bookingForm" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6" novalidate>
 
                 <!-- 1. Name & Telefon -->
                 <div class="space-y-4">
-                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">
-                        👤 1. Kontaktdaten
-                    </h3>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">👤 1. Kontaktdaten</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Ihr Name *</label>
-                            <input type="text" id="custName" required placeholder="z. B. Maria Muster" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-dlrg-red focus:border-dlrg-red outline-none text-sm">
+                            <label for="custName" class="block text-xs font-bold text-slate-700 mb-1">Ihr Name *</label>
+                            <input type="text" id="custName" required maxlength="80" autocomplete="name" placeholder="z. B. Maria Muster" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-dlrg-red focus:border-dlrg-red outline-none text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Telefonnummer (für Rückfragen)</label>
-                            <input type="tel" id="custPhone" placeholder="0170 1234567" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-dlrg-red focus:border-dlrg-red outline-none text-sm">
+                            <label for="custPhone" class="block text-xs font-bold text-slate-700 mb-1">Telefonnummer (für Rückfragen)</label>
+                            <input type="tel" id="custPhone" maxlength="40" autocomplete="tel" placeholder="0170 1234567" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-dlrg-red focus:border-dlrg-red outline-none text-sm">
                         </div>
                     </div>
                 </div>
@@ -107,11 +99,9 @@
 
                 <!-- 2. Uhrzeit Auswahl -->
                 <div class="space-y-3">
-                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">
-                        🕒 2. Uhrzeit wählen
-                    </h3>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">🕒 2. Uhrzeit wählen</h3>
                     <div id="timeSlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                        <!-- Dynamisch -->
+                        <div class="col-span-full text-xs text-slate-400">Verfügbarkeit wird geladen …</div>
                     </div>
                 </div>
 
@@ -119,42 +109,49 @@
 
                 <!-- 3. Portionen Anzahl -->
                 <div class="space-y-4">
-                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">
-                        🍖 3. Anzahl Portionen
-                    </h3>
-                    
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">🍖 3. Anzahl Portionen</h3>
+
                     <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 flex items-center justify-between">
                         <div>
                             <div class="font-bold text-slate-900 text-lg">Lakefleisch</div>
                             <div class="text-xs text-slate-600">Deftiges Lakefleisch im Glutbett zubereitet</div>
+                            <div id="qtyHint" class="text-[11px] text-slate-500 mt-1">Bitte zuerst eine Uhrzeit wählen</div>
                         </div>
                         <div class="flex items-center space-x-3 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
-                            <button type="button" onclick="changeQuantity(-1)" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-lg active:scale-95 transition">-</button>
+                            <button type="button" id="qtyMinus" aria-label="Weniger" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-lg active:scale-95 transition">-</button>
                             <span id="portionCount" class="w-8 text-center font-bold text-xl text-slate-900">1</span>
-                            <button type="button" onclick="changeQuantity(1)" class="w-10 h-10 rounded-lg bg-dlrg-yellow hover:bg-yellow-400 text-slate-900 font-bold flex items-center justify-center text-lg active:scale-95 transition">+</button>
+                            <button type="button" id="qtyPlus" aria-label="Mehr" class="w-10 h-10 rounded-lg bg-dlrg-yellow hover:bg-yellow-400 text-slate-900 font-bold flex items-center justify-center text-lg active:scale-95 transition">+</button>
                         </div>
                     </div>
                 </div>
 
+                <!-- Fehlermeldung -->
+                <div id="formError" class="hidden bg-red-50 border border-red-300 text-red-700 text-sm font-semibold rounded-xl p-3"></div>
+
                 <!-- Submit Button -->
-                <button type="submit" id="submitBtn" class="w-full bg-dlrg-red hover:bg-dlrg-darkred text-white font-bold py-4 px-6 rounded-xl shadow-lg transition flex items-center justify-center space-x-2 text-base">
-                    <span>Verbindlich Reservieren</span>
+                <button type="submit" id="submitBtn" class="w-full bg-dlrg-red hover:bg-dlrg-darkred disabled:opacity-60 disabled:cursor-wait text-white font-bold py-4 px-6 rounded-xl shadow-lg transition flex items-center justify-center space-x-2 text-base">
+                    <span id="submitBtnText">Verbindlich Reservieren</span>
                 </button>
+
+                <p class="text-[11px] text-slate-400 leading-snug">
+                    Datenschutz: Ihr Name und Ihre Telefonnummer werden ausschließlich zur Abwicklung Ihrer Vorbestellung
+                    verwendet, sind nur für die Helfer des Vereins einsehbar und werden nach dem Fest gelöscht.
+                </p>
             </form>
         </div>
 
         <!-- HELFER VIEW (ADMIN) -->
         <div id="adminView" class="hidden space-y-6">
-            
+
             <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md flex items-center justify-between">
                 <div class="flex items-center space-x-3">
                     <div class="p-3 bg-dlrg-red rounded-xl font-bold">🛡️</div>
                     <div>
                         <h2 class="text-lg font-bold">Helfer-Verwaltung</h2>
-                        <p class="text-xs text-slate-400">Live-Synchronisation aktiv</p>
+                        <p id="connStatus" class="text-xs text-slate-400">Verbinde …</p>
                     </div>
                 </div>
-                <button onclick="lockAdmin()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-lg flex items-center gap-1">
+                <button id="logoutBtn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-lg flex items-center gap-1">
                     🔒 Abmelden
                 </button>
             </div>
@@ -187,40 +184,40 @@
 
             <!-- Kontingent Übersicht -->
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
-                <div class="flex items-center justify-between">
-                    <h3 class="font-bold text-slate-900 flex items-center gap-2">
-                        📊 Auslastung nach Uhrzeit
-                    </h3>
-                    <button onclick="toggleCapEditor()" class="text-xs font-bold text-dlrg-red hover:underline">
-                        Max-Limits anpassen
-                    </button>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-bold text-slate-900 flex items-center gap-2">📊 Auslastung nach Uhrzeit</h3>
+                    <div class="flex items-center gap-3">
+                        <button id="rebuildBtn" class="text-xs font-bold text-slate-500 hover:underline" title="Gleicht die für Gäste angezeigten freien Plätze mit den Bestellungen ab">
+                            🔄 Freie Plätze neu berechnen
+                        </button>
+                        <button id="capEditorBtn" class="text-xs font-bold text-dlrg-red hover:underline">Max-Limits anpassen</button>
+                    </div>
                 </div>
-                
+
                 <div id="adminCapacityList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
 
                 <!-- Cap Editor -->
                 <div id="capEditor" class="hidden bg-slate-50 p-4 rounded-xl border border-slate-200 mt-4 space-y-3">
                     <h4 class="text-xs font-bold text-slate-700 uppercase">Maximal-Kapazitäten ändern (pro Uhrzeit):</h4>
                     <div id="capInputs" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
-                    <button onclick="saveCapacities()" class="bg-slate-900 text-white text-xs font-bold py-2 px-4 rounded-lg">Speichern</button>
+                    <button id="capSaveBtn" class="bg-slate-900 text-white text-xs font-bold py-2 px-4 rounded-lg">Speichern</button>
                 </div>
             </div>
 
             <!-- Bestellungen Tabelle -->
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <h3 class="font-bold text-slate-900 flex items-center gap-2">
-                        📋 Alle Reservierungen (Direkt bearbeitbar)
-                    </h3>
+                    <h3 class="font-bold text-slate-900 flex items-center gap-2">📋 Alle Reservierungen (Direkt bearbeitbar)</h3>
                     <div class="flex items-center space-x-2">
-                        <select id="filterTime" onchange="renderAdminOrders()" class="text-xs bg-slate-100 border border-slate-300 rounded-lg px-2.5 py-1.5 font-medium outline-none">
+                        <select id="filterTime" class="text-xs bg-slate-100 border border-slate-300 rounded-lg px-2.5 py-1.5 font-medium outline-none">
                             <option value="ALL">Alle Zeiten</option>
                         </select>
-                        <button onclick="exportCSV()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 border border-slate-300">
+                        <button id="csvBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 border border-slate-300">
                             📥 CSV Export
                         </button>
                     </div>
                 </div>
+                <p class="text-[11px] text-slate-500">Geänderte Zeilen werden gelb markiert und bleiben stehen, bis Sie speichern oder verwerfen.</p>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs text-slate-600">
@@ -240,135 +237,171 @@
             </div>
 
             <!-- Danger Zone -->
-            <div class="bg-red-50 rounded-2xl p-4 border border-red-200 flex items-center justify-between">
+            <div class="bg-red-50 rounded-2xl p-4 border border-red-200 flex items-center justify-between gap-3">
                 <div>
                     <span class="text-xs font-bold text-red-800 block">Datenbank zurücksetzen</span>
                     <span class="text-[11px] text-red-600">Löscht alle aktuell gespeicherten Bestellungen unwiderruflich.</span>
                 </div>
-                <button onclick="clearAllData()" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3 py-2 rounded-lg shadow">
+                <button id="clearAllBtn" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3 py-2 rounded-lg shadow shrink-0">
                     Alle Daten löschen
                 </button>
             </div>
-
         </div>
-
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400 space-y-1">
         <p>© 2026 DLRG Weibersbrunn e.V. • Lakefleisch-Reservierungssystem</p>
+        <!-- TODO: Links auf Impressum und Datenschutzerklärung der Vereins-Homepage eintragen -->
+        <p>
+            <a href="#" class="hover:underline">Impressum</a> •
+            <a href="#" class="hover:underline">Datenschutz</a>
+        </p>
     </footer>
 
     <!-- Auth Modal -->
     <div id="authModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl p-6 max-w-xs w-full shadow-2xl space-y-4">
+        <form id="authForm" class="bg-white rounded-2xl p-6 max-w-xs w-full shadow-2xl space-y-4">
             <div class="text-center">
-                <div class="w-12 h-12 bg-dlrg-yellow rounded-full flex items-center justify-center mx-auto mb-2 text-slate-900 font-bold text-xl">
-                    🔒
-                </div>
+                <div class="w-12 h-12 bg-dlrg-yellow rounded-full flex items-center justify-center mx-auto mb-2 text-slate-900 font-bold text-xl">🔒</div>
                 <h3 class="font-bold text-slate-900">Helfer-Login</h3>
                 <p class="text-xs text-slate-500">Bitte Passwort für Helfer-Area eingeben</p>
             </div>
-            <div>
-                <input type="password" id="adminPasswordInput" placeholder="Passwort..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-center font-mono outline-none focus:ring-2 focus:ring-dlrg-red">
-                <p id="authError" class="text-xs text-red-500 font-bold text-center mt-1 hidden">Falsches Passwort!</p>
+            <div class="space-y-2">
+                <input type="password" id="adminPasswordInput" autocomplete="current-password" placeholder="Passwort..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-center font-mono outline-none focus:ring-2 focus:ring-dlrg-red">
+                <p id="authError" class="text-xs text-red-500 font-bold text-center hidden"></p>
             </div>
             <div class="flex space-x-2">
-                <button onclick="closeAuthModal()" class="w-1/2 bg-slate-100 text-slate-700 py-2 rounded-xl font-bold text-xs">Abbrechen</button>
-                <button onclick="checkAdminPassword()" class="w-1/2 bg-dlrg-red text-white py-2 rounded-xl font-bold text-xs shadow">Einloggen</button>
+                <button type="button" id="authCancelBtn" class="w-1/2 bg-slate-100 text-slate-700 py-2 rounded-xl font-bold text-xs">Abbrechen</button>
+                <button type="submit" id="authSubmitBtn" class="w-1/2 bg-dlrg-red text-white py-2 rounded-xl font-bold text-xs shadow disabled:opacity-60">Einloggen</button>
             </div>
-        </div>
+        </form>
     </div>
 
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl shadow-lg text-sm font-bold text-white"></div>
+
     <!-- Application Script -->
-    <script>
-        const FIREBASE_URL = "https://dlrglaki2026-default-rtdb.europe-west1.firebasedatabase.app/";
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, onValue, get, set, update, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+        // ------------------------------------------------------------------
+        // FIREBASE-KONFIGURATION
+        // Firebase-Konsole → Projekteinstellungen → "Meine Apps" → Web-App →
+        // den Block "firebaseConfig" kopieren und hier komplett ersetzen.
+        // (Der apiKey ist kein Geheimnis – die Sicherheit kommt aus den Datenbank-Regeln.)
+        // ------------------------------------------------------------------
+        const firebaseConfig = {
+            apiKey: "HIER_API_KEY_EINTRAGEN",
+            authDomain: "dlrglaki2026.firebaseapp.com",
+            databaseURL: "https://dlrglaki2026-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "dlrglaki2026",
+            appId: "HIER_APP_ID_EINTRAGEN"
+        };
+
+        // ------------------------------------------------------------------
+        // HELFER-KONTO
+        // Helfer geben nur das Passwort "dlrg" ein. Im Hintergrund meldet sich
+        // die Seite damit an diesem Firebase-Konto an. Firebase verlangt
+        // mindestens 6 Zeichen, deshalb wird ein fester Zusatz angehängt.
+        // → In der Firebase-Konsole anlegen: E-Mail  helfer@laki2026.de
+        //                                    Passwort dlrg#laki2026
+        // ------------------------------------------------------------------
+        const HELPER_EMAIL = "helfer@laki2026.de";
+        const PASSWORD_SUFFIX = "#laki2026";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const auth = getAuth(app);
+
+        // ------------------------------------------------------------------
+        // Konstanten & Zustand
+        // ------------------------------------------------------------------
         const TIME_SLOTS = ["12:00", "13:00", "14:15", "15:30", "17:00", "18:30"];
-        let capacities = { "12:00": 30, "13:00": 30, "14:15": 25, "15:30": 25, "17:00": 30, "18:30": 30 };
-        let orders = [];
-        let isAdminLoggedIn = false;
-        let selectedTime = TIME_SLOTS[0];
-        let currentQuantity = 1;
+        const DEFAULT_CAPS = { "12:00": 30, "13:00": 30, "14:15": 25, "15:30": 25, "17:00": 30, "18:30": 30 };
+        const STATUSES = ["Offen", "Abholbereit", "Abgeholt", "Storniert"];
 
-        document.addEventListener('DOMContentLoaded', () => {
-            renderTimeSlots();
-            populateFilterOptions();
-            fetchDataFromFirebase();
-            setInterval(fetchDataFromFirebase, 5000);
+        let capacities = { ...DEFAULT_CAPS };
+        let slotBooked = {};          // öffentliche Belegung pro Uhrzeit (ohne Personendaten)
+        let slotsLoaded = false;
+        let orders = [];              // nur für Helfer
+        let isHelper = false;
+        let showingAdmin = false;
+        let openAdminAfterLogin = false;
+        let isConnected = false;
+        let selectedTime = null;
+        let currentQuantity = 1;
+        let unsubOrders = null;
+        const dirtyKeys = new Set();  // Zeilen mit ungespeicherten Änderungen
+        const rowCache = new Map();
+
+        const $ = id => document.getElementById(id);
+
+        function esc(v) {
+            return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        const capOf = t => (typeof capacities[t] === 'number' ? capacities[t] : (DEFAULT_CAPS[t] ?? 30));
+        const sumValues = obj => Object.values(obj || {}).reduce((s, n) => s + (Number(n) || 0), 0);
+        const isHelperUser = () => isHelper && auth.currentUser;
+
+        function showToast(msg, ok = true) {
+            const t = $('toast');
+            t.textContent = msg;
+            t.className = `fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl shadow-lg text-sm font-bold text-white ${ok ? 'bg-green-600' : 'bg-red-600'}`;
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => t.classList.add('hidden'), 2500);
+        }
+
+        // ------------------------------------------------------------------
+        // Live-Daten (öffentlich)
+        // ------------------------------------------------------------------
+        onValue(ref(db, '.info/connected'), snap => {
+            isConnected = snap.val() === true;
+            const el = $('connStatus');
+            el.textContent = isConnected ? 'Live-Synchronisation aktiv' : 'Keine Verbindung – Daten evtl. nicht aktuell';
+            el.className = `text-xs ${isConnected ? 'text-slate-400' : 'text-amber-400 font-bold'}`;
         });
 
-        async function fetchDataFromFirebase() {
-            try {
-                const resOrders = await fetch(`${FIREBASE_URL}/orders.json`);
-                const dataOrders = await resOrders.json();
-                
-                orders = [];
-                if (dataOrders) {
-                    Object.keys(dataOrders).forEach(key => {
-                        orders.push({ firebaseKey: key, ...dataOrders[key] });
-                    });
-                }
+        onValue(ref(db, 'capacities'), snap => {
+            capacities = { ...DEFAULT_CAPS, ...(snap.val() || {}) };
+            clampQuantity();
+            renderTimeSlots();
+            if (showingAdmin) renderAdminDashboard();
+        });
 
-                const resCaps = await fetch(`${FIREBASE_URL}/capacities.json`);
-                const dataCaps = await resCaps.json();
-                if (dataCaps) capacities = dataCaps;
+        onValue(ref(db, 'public/slots'), snap => {
+            const v = snap.val() || {};
+            slotBooked = {};
+            TIME_SLOTS.forEach(t => slotBooked[t] = sumValues(v[t]));
+            slotsLoaded = true;
+            clampQuantity();
+            renderTimeSlots();
+        }, err => console.error('Belegung konnte nicht geladen werden:', err));
 
-                renderTimeSlots();
-                if (isAdminLoggedIn) renderAdminDashboard();
-            } catch (err) {
-                console.warn("Laden von Firebase fehlgeschlagen:", err);
-            }
-        }
-
-        async function saveNewOrderToFirebase(newOrder) {
-            try {
-                const uniqueId = 'order_' + Date.now();
-                const response = await fetch(`${FIREBASE_URL}/orders/${uniqueId}.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(newOrder)
-                });
-                if (!response.ok) throw new Error("Netzwerkfehler");
-                await fetchDataFromFirebase();
-            } catch (err) {
-                alert("Fehler beim Speichern der Bestellung! Bitte prüfen Sie Ihre Verbindung.");
-            }
-        }
-
-        async function updateOrderInFirebase(firebaseKey, updatedData) {
-            try {
-                const response = await fetch(`${FIREBASE_URL}/orders/${firebaseKey}.json`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(updatedData)
-                });
-                if (!response.ok) throw new Error("Fehler beim Speichern");
-                await fetchDataFromFirebase();
-                alert("Änderungen erfolgreich gespeichert!");
-            } catch (err) {
-                console.error("Fehler beim Aktualisieren:", err);
-                alert("Speichern fehlgeschlagen! Bitte prüfen Sie die Firebase-Verbindung.");
-            }
-        }
+        // ------------------------------------------------------------------
+        // Gäste-Ansicht
+        // ------------------------------------------------------------------
+        const availableFor = t => capOf(t) - (slotBooked[t] || 0);
+        // Kein Limit pro Bestellung – begrenzt nur durch die freien Portionen der gewählten Uhrzeit
+        const maxQty = () => selectedTime ? Math.max(0, availableFor(selectedTime)) : 1;
 
         function renderTimeSlots() {
-            const grid = document.getElementById('timeSlotsGrid');
-            if (!grid) return;
+            const grid = $('timeSlotsGrid');
+            if (!slotsLoaded) return;
             grid.innerHTML = '';
 
             TIME_SLOTS.forEach(time => {
-                const booked = getBookedCountForTime(time);
-                const max = capacities[time] || 30;
-                const available = max - booked;
+                const available = availableFor(time);
                 const isFull = available <= 0;
                 const isSelected = selectedTime === time;
 
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.disabled = isFull;
-                btn.onclick = () => selectTimeSlot(time);
-                
+                btn.addEventListener('click', () => selectTimeSlot(time));
+
                 let cardStyle = "border-slate-200 bg-white hover:border-dlrg-red";
                 if (isSelected) cardStyle = "border-dlrg-red bg-red-50/50 ring-2 ring-dlrg-red";
                 if (isFull) cardStyle = "border-slate-200 bg-slate-100 opacity-50 cursor-not-allowed";
@@ -378,137 +411,224 @@
                     <div class="text-base font-extrabold ${isSelected ? 'text-dlrg-red' : 'text-slate-800'}">${time} Uhr</div>
                     <div class="text-[11px] ${isFull ? 'text-red-500 font-bold' : 'text-slate-500'}">
                         ${isFull ? 'Ausgebucht' : `${available} Portionen frei`}
-                    </div>
-                `;
+                    </div>`;
                 grid.appendChild(btn);
             });
         }
 
         function selectTimeSlot(time) {
             selectedTime = time;
+            hideFormError();
+            clampQuantity();
             renderTimeSlots();
         }
 
-        function getBookedCountForTime(time) {
-            return orders
-                .filter(o => o.time === time && o.status !== 'Storniert')
-                .reduce((sum, o) => sum + o.count, 0);
+        function clampQuantity() {
+            const max = maxQty();
+            if (currentQuantity > max) currentQuantity = Math.max(1, max);
+            $('portionCount').textContent = currentQuantity;
+            $('qtyHint').textContent = selectedTime
+                ? `für ${selectedTime} Uhr noch ${max} Portion(en) frei`
+                : 'Bitte zuerst eine Uhrzeit wählen';
         }
 
         function changeQuantity(delta) {
-            const maxAvailable = (capacities[selectedTime] || 30) - getBookedCountForTime(selectedTime);
-            const newQty = currentQuantity + delta;
-            
-            if (newQty >= 1 && newQty <= Math.min(10, maxAvailable)) {
-                currentQuantity = newQty;
-                const countElem = document.getElementById('portionCount');
-                if (countElem) countElem.innerText = currentQuantity;
+            const n = currentQuantity + delta;
+            if (n >= 1 && n <= maxQty()) {
+                currentQuantity = n;
+                $('portionCount').textContent = currentQuantity;
             }
+        }
+
+        function showFormError(msg) {
+            const el = $('formError');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+        function hideFormError() { $('formError').classList.add('hidden'); }
+
+        function setSubmitting(on) {
+            $('submitBtn').disabled = on;
+            $('submitBtnText').textContent = on ? 'Wird gespeichert …' : 'Verbindlich Reservieren';
         }
 
         async function handleBookingSubmit(e) {
             e.preventDefault();
-            const nameField = document.getElementById('custName');
-            const phoneField = document.getElementById('custPhone');
-            if (!nameField) return;
+            hideFormError();
 
-            const name = nameField.value.trim();
-            const phone = phoneField.value.trim();
-            
-            if (!name) return;
+            const name = $('custName').value.trim();
+            const phone = $('custPhone').value.trim();
 
-            const newOrder = {
-                name: name,
-                phone: phone || '-',
-                time: selectedTime,
-                count: currentQuantity,
-                status: 'Offen',
-                timestamp: Date.now()
-            };
+            if (!name) { showFormError('Bitte geben Sie Ihren Namen an.'); $('custName').focus(); return; }
+            if (phone && !/^[0-9+()\/\s-]{5,40}$/.test(phone)) { showFormError('Bitte geben Sie eine gültige Telefonnummer an.'); $('custPhone').focus(); return; }
+            if (!selectedTime) { showFormError('Bitte wählen Sie eine Uhrzeit.'); return; }
+            if (!isConnected) { showFormError('Keine Internetverbindung. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.'); return; }
 
-            await saveNewOrderToFirebase(newOrder);
+            const time = selectedTime;
+            const count = currentQuantity;
+            setSubmitting(true);
 
-            document.getElementById('bookingForm').classList.add('hidden');
-            document.getElementById('resSummary').innerHTML = `
-                Name: <strong>${name}</strong><br>
-                Uhrzeit: <strong>${selectedTime} Uhr</strong><br>
-                Anzahl: <strong>${currentQuantity} Portion(en) Lakefleisch</strong>
-            `;
-            document.getElementById('confirmationCard').classList.remove('hidden');
+            try {
+                // Unmittelbar vor dem Speichern frisch prüfen, ob noch genug frei ist
+                const snap = await get(ref(db, `public/slots/${time}`));
+                const booked = sumValues(snap.val());
+                const left = capOf(time) - booked;
+                if (count > left) {
+                    showFormError(left > 0
+                        ? `Für ${time} Uhr sind nur noch ${left} Portion(en) frei. Bitte passen Sie die Anzahl an.`
+                        : `${time} Uhr ist inzwischen ausgebucht. Bitte wählen Sie eine andere Uhrzeit.`);
+                    return;
+                }
+
+                const key = push(ref(db, 'orders')).key;
+                await update(ref(db), {
+                    [`orders/${key}`]: { name, phone: phone || '-', time, count, status: 'Offen', timestamp: serverTimestamp() },
+                    [`public/slots/${time}/${key}`]: count
+                });
+
+                showConfirmation(name, time, count);
+            } catch (err) {
+                console.error('Speichern fehlgeschlagen:', err);
+                showFormError('Die Reservierung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut oder melden Sie sich bei uns.');
+            } finally {
+                setSubmitting(false);
+            }
+        }
+
+        function showConfirmation(name, time, count) {
+            const box = $('resSummary');
+            box.replaceChildren();
+            [['Name', name], ['Uhrzeit', `${time} Uhr`], ['Anzahl', `${count} Portion(en) Lakefleisch`]].forEach(([label, val]) => {
+                const line = document.createElement('div');
+                const strong = document.createElement('strong');
+                strong.textContent = val;
+                line.append(`${label}: `, strong);
+                box.appendChild(line);
+            });
+            $('bookingForm').classList.add('hidden');
+            $('confirmationCard').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function resetOrderForm() {
-            document.getElementById('custName').value = '';
-            document.getElementById('custPhone').value = '';
+            $('custName').value = '';
+            $('custPhone').value = '';
             currentQuantity = 1;
-            document.getElementById('portionCount').innerText = '1';
-            document.getElementById('confirmationCard').classList.add('hidden');
-            document.getElementById('bookingForm').classList.remove('hidden');
+            selectedTime = null;
+            clampQuantity();
+            hideFormError();
+            $('confirmationCard').classList.add('hidden');
+            $('bookingForm').classList.remove('hidden');
             renderTimeSlots();
         }
 
+        // ------------------------------------------------------------------
+        // Anmeldung Helfer
+        // ------------------------------------------------------------------
+        function openAuthModal() {
+            $('authModal').classList.remove('hidden');
+            $('authError').classList.add('hidden');
+            $('adminPasswordInput').value = '';
+            $('adminPasswordInput').focus();
+        }
+        function closeAuthModal() { $('authModal').classList.add('hidden'); }
+        function showAuthError(msg) {
+            $('authError').textContent = msg;
+            $('authError').classList.remove('hidden');
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const pass = $('adminPasswordInput').value;
+            if (!pass) { showAuthError('Bitte Passwort eingeben.'); return; }
+
+            $('authSubmitBtn').disabled = true;
+            openAdminAfterLogin = true;
+            try {
+                await signInWithEmailAndPassword(auth, HELPER_EMAIL, pass + PASSWORD_SUFFIX);
+            } catch (err) {
+                openAdminAfterLogin = false;
+                const code = err.code || '';
+                showAuthError(
+                    code.includes('too-many-requests') ? 'Zu viele Versuche. Bitte kurz warten.' :
+                    code.includes('network') ? 'Keine Verbindung zum Server.' :
+                    'Falsches Passwort!'
+                );
+            } finally {
+                $('authSubmitBtn').disabled = false;
+            }
+        }
+
+        onAuthStateChanged(auth, async user => {
+            if (!user) { setHelper(false); return; }
+            try {
+                const snap = await get(ref(db, `helpers/${user.uid}`));
+                if (snap.val() === true) {
+                    setHelper(true);
+                } else {
+                    await signOut(auth);
+                    showAuthError('Dieses Konto ist nicht als Helfer freigeschaltet.');
+                }
+            } catch (err) {
+                console.error(err);
+                await signOut(auth);
+                showAuthError('Anmeldung fehlgeschlagen.');
+            }
+        });
+
+        function setHelper(value) {
+            isHelper = value;
+            if (value) {
+                if (!unsubOrders) {
+                    unsubOrders = onValue(ref(db, 'orders'), snap => {
+                        const v = snap.val() || {};
+                        orders = Object.entries(v).map(([key, o]) => ({ key, ...o }));
+                        if (showingAdmin) renderAdminDashboard();
+                    }, err => console.error('Bestellungen konnten nicht geladen werden:', err));
+                }
+                if (openAdminAfterLogin) {
+                    openAdminAfterLogin = false;
+                    closeAuthModal();
+                    toggleView(true);
+                }
+            } else {
+                if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+                orders = [];
+                dirtyKeys.clear();
+                rowCache.clear();
+                toggleView(false);
+            }
+            updateHeaderBtn();
+        }
+
+        function updateHeaderBtn() {
+            $('headerBtnText').textContent = showingAdmin ? '👥 Gäste-Ansicht' : (isHelper ? '🛡️ Helfer-Area' : '🔒 Helfer-Area');
+        }
+
         function handleHeaderBtnClick() {
-            if (isAdminLoggedIn) {
-                lockAdmin();
-            } else {
-                openAdminAuth();
-            }
+            if (showingAdmin) toggleView(false);
+            else if (isHelper) toggleView(true);
+            else openAuthModal();
         }
 
-        function openAdminAuth() {
-            const modal = document.getElementById('authModal');
-            const input = document.getElementById('adminPasswordInput');
-            const err = document.getElementById('authError');
-            if (modal) modal.classList.remove('hidden');
-            if (input) {
-                input.value = '';
-                input.focus();
-            }
-            if (err) err.classList.add('hidden');
-        }
-
-        function closeAuthModal() {
-            const modal = document.getElementById('authModal');
-            if (modal) modal.classList.add('hidden');
-        }
-
-        function checkAdminPassword() {
-            const input = document.getElementById('adminPasswordInput');
-            const err = document.getElementById('authError');
-            if (!input) return;
-
-            const pass = input.value;
-            if (pass === 'dlrg') {
-                isAdminLoggedIn = true;
-                closeAuthModal();
-                toggleView(true);
-            } else {
-                if (err) err.classList.remove('hidden');
-            }
-        }
-
-        function lockAdmin() {
-            isAdminLoggedIn = false;
-            toggleView(false);
+        async function handleLogout() {
+            if (dirtyKeys.size && !confirm('Es gibt ungespeicherte Änderungen. Trotzdem abmelden?')) return;
+            await signOut(auth);
         }
 
         function toggleView(showAdmin) {
-            const guestView = document.getElementById('guestView');
-            const adminView = document.getElementById('adminView');
-            const btnText = document.getElementById('adminBtnText');
-
-            if (showAdmin) {
-                if (guestView) guestView.classList.add('hidden');
-                if (adminView) adminView.classList.remove('hidden');
-                if (btnText) btnText.innerText = '👥 Gäste-Ansicht';
-                renderAdminDashboard();
-            } else {
-                if (adminView) adminView.classList.add('hidden');
-                if (guestView) guestView.classList.remove('hidden');
-                if (btnText) btnText.innerText = '🔒 Helfer-Area';
-                renderTimeSlots();
-            }
+            showingAdmin = showAdmin && isHelper;
+            $('guestView').classList.toggle('hidden', showingAdmin);
+            $('adminView').classList.toggle('hidden', !showingAdmin);
+            if (showingAdmin) renderAdminDashboard(); else renderTimeSlots();
+            updateHeaderBtn();
         }
+
+        // ------------------------------------------------------------------
+        // Helfer-Ansicht
+        // ------------------------------------------------------------------
+        const activeOrders = () => orders.filter(o => o.status !== 'Storniert');
+        const bookedFromOrders = t => activeOrders().filter(o => o.time === t).reduce((s, o) => s + (Number(o.count) || 0), 0);
 
         function renderAdminDashboard() {
             renderAdminMetrics();
@@ -517,39 +637,27 @@
         }
 
         function renderAdminMetrics() {
-            const activeOrders = orders.filter(o => o.status !== 'Storniert');
-            const totalPortions = activeOrders.reduce((sum, o) => sum + o.count, 0);
-            
-            let totalCap = 0;
-            TIME_SLOTS.forEach(t => totalCap += (capacities[t] || 30));
+            const active = activeOrders();
+            const total = active.reduce((s, o) => s + (Number(o.count) || 0), 0);
+            const totalCap = TIME_SLOTS.reduce((s, t) => s + capOf(t), 0);
+            const pct = totalCap > 0 ? Math.round((total / totalCap) * 100) : 0;
+            const open = active.filter(o => o.status === 'Offen' || o.status === 'Abholbereit').reduce((s, o) => s + (Number(o.count) || 0), 0);
+            const done = active.filter(o => o.status === 'Abgeholt').reduce((s, o) => s + (Number(o.count) || 0), 0);
 
-            const pct = totalCap > 0 ? Math.round((totalPortions / totalCap) * 100) : 0;
-            
-            const openPortions = activeOrders
-                .filter(o => o.status === 'Offen' || o.status === 'Abholbereit')
-                .reduce((sum, o) => sum + o.count, 0);
-
-            const donePortions = activeOrders
-                .filter(o => o.status === 'Abgeholt')
-                .reduce((sum, o) => sum + o.count, 0);
-
-            document.getElementById('metricTotalPortions').innerText = totalPortions;
-            document.getElementById('metricCapacityPct').innerText = `${pct}%`;
-            document.getElementById('metricCapacityBar').style.width = `${Math.min(100, pct)}%`;
-            document.getElementById('metricOpenPortions').innerText = openPortions;
-            document.getElementById('metricDonePortions').innerText = donePortions;
+            $('metricTotalPortions').textContent = total;
+            $('metricCapacityPct').textContent = `${pct}%`;
+            $('metricCapacityBar').style.width = `${Math.min(100, pct)}%`;
+            $('metricOpenPortions').textContent = open;
+            $('metricDonePortions').textContent = done;
         }
 
         function renderAdminCapacities() {
-            const list = document.getElementById('adminCapacityList');
-            if (!list) return;
+            const list = $('adminCapacityList');
             list.innerHTML = '';
-
             TIME_SLOTS.forEach(time => {
-                const booked = getBookedCountForTime(time);
-                const max = capacities[time] || 30;
-                const pct = Math.min(100, Math.round((booked / max) * 100));
-
+                const booked = bookedFromOrders(time);
+                const max = capOf(time);
+                const pct = max > 0 ? Math.round((booked / max) * 100) : (booked > 0 ? 100 : 0);
                 const item = document.createElement('div');
                 item.className = "bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs";
                 item.innerHTML = `
@@ -558,163 +666,232 @@
                         <span class="${pct >= 100 ? 'text-red-600' : 'text-slate-600'}">${booked} / ${max} Port. (${pct}%)</span>
                     </div>
                     <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
-                        <div class="bg-dlrg-red h-2 rounded-full" style="width: ${pct}%"></div>
-                    </div>
-                `;
+                        <div class="bg-dlrg-red h-2 rounded-full" style="width: ${Math.min(100, pct)}%"></div>
+                    </div>`;
                 list.appendChild(item);
             });
         }
 
         function toggleCapEditor() {
-            const editor = document.getElementById('capEditor');
-            const container = document.getElementById('capInputs');
-            if (!editor || !container) return;
+            const editor = $('capEditor');
+            const container = $('capInputs');
             editor.classList.toggle('hidden');
-
             if (!editor.classList.contains('hidden')) {
-                container.innerHTML = '';
-                TIME_SLOTS.forEach(t => {
-                    container.innerHTML += `
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-500">${t} Uhr</label>
-                            <input type="number" id="capInput_${t}" value="${capacities[t] || 30}" class="w-full px-2 py-1 text-xs border rounded">
-                        </div>
-                    `;
-                });
+                container.innerHTML = TIME_SLOTS.map(t => `
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500">${t} Uhr</label>
+                        <input type="number" min="0" max="500" data-cap="${t}" value="${capOf(t)}" class="w-full px-2 py-1 text-xs border rounded">
+                    </div>`).join('');
             }
         }
 
         async function saveCapacities() {
-            TIME_SLOTS.forEach(t => {
-                const val = parseInt(document.getElementById(`capInput_${t}`).value);
-                if (!isNaN(val) && val >= 0) capacities[t] = val;
+            const newCaps = { ...capacities };
+            document.querySelectorAll('[data-cap]').forEach(inp => {
+                const val = parseInt(inp.value, 10);
+                if (!isNaN(val) && val >= 0 && val <= 500) newCaps[inp.dataset.cap] = val;
             });
-            
-            await fetch(`${FIREBASE_URL}/capacities.json`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(capacities)
-            });
+            try {
+                await set(ref(db, 'capacities'), newCaps);
+                $('capEditor').classList.add('hidden');
+                showToast('Kapazitäten gespeichert ✓');
+            } catch (err) {
+                console.error(err);
+                showToast('Speichern fehlgeschlagen!', false);
+            }
+        }
 
-            document.getElementById('capEditor').classList.add('hidden');
-            renderAdminDashboard();
+        async function rebuildPublicSlots() {
+            const slots = {};
+            activeOrders().forEach(o => {
+                if (!TIME_SLOTS.includes(o.time)) return;
+                (slots[o.time] ||= {})[o.key] = Number(o.count) || 1;
+            });
+            try {
+                await set(ref(db, 'public/slots'), slots);
+                showToast('Freie Plätze neu berechnet ✓');
+            } catch (err) {
+                console.error(err);
+                showToast('Neuberechnung fehlgeschlagen!', false);
+            }
         }
 
         function populateFilterOptions() {
-            const select = document.getElementById('filterTime');
-            if (!select) return;
-            select.innerHTML = '<option value="ALL">Alle Zeiten</option>';
-            TIME_SLOTS.forEach(t => {
-                const opt = document.createElement('option');
-                opt.value = t;
-                opt.innerText = `${t} Uhr`;
-                select.appendChild(opt);
-            });
+            const select = $('filterTime');
+            select.innerHTML = '<option value="ALL">Alle Zeiten</option>' +
+                TIME_SLOTS.map(t => `<option value="${t}">${t} Uhr</option>`).join('');
+        }
+
+        const statusColor = s => ({
+            Offen: 'bg-white', Abholbereit: 'bg-amber-100', Abgeholt: 'bg-green-100', Storniert: 'bg-slate-200 text-slate-500'
+        }[s] || 'bg-white');
+
+        function buildRow(o) {
+            const tr = document.createElement('tr');
+            tr.dataset.key = o.key;
+            tr.className = "hover:bg-slate-50";
+            const timeOptions = TIME_SLOTS.map(t => `<option value="${t}" ${o.time === t ? 'selected' : ''}>${t}</option>`).join('');
+            const statusOptions = STATUSES.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s === 'Storniert' ? 'Storniert' : s}</option>`).join('');
+            tr.innerHTML = `
+                <td class="p-3">
+                    <select data-field="time" class="text-xs font-bold border rounded p-1 bg-white">${timeOptions}</select>
+                </td>
+                <td class="p-3">
+                    <input type="text" data-field="name" maxlength="80" value="${esc(o.name)}" class="text-xs border rounded p-1 w-full bg-white">
+                </td>
+                <td class="p-3">
+                    <input type="text" data-field="phone" maxlength="40" value="${esc(o.phone)}" class="text-xs border rounded p-1 w-full bg-white">
+                </td>
+                <td class="p-3 text-center">
+                    <input type="number" min="1" data-field="count" value="${esc(o.count)}" class="text-xs border rounded p-1 w-14 text-center bg-white font-bold">
+                </td>
+                <td class="p-3">
+                    <select data-field="status" class="text-[11px] border rounded px-1.5 py-1 font-bold ${statusColor(o.status)}">${statusOptions}</select>
+                </td>
+                <td class="p-3 text-right whitespace-nowrap">
+                    <button data-action="reset" title="Änderungen verwerfen" class="hidden text-slate-400 hover:text-slate-700 text-[11px] font-bold px-1.5">↺</button>
+                    <button data-action="save" class="bg-dlrg-red hover:bg-dlrg-darkred disabled:opacity-60 text-white text-[11px] font-bold px-2.5 py-1.5 rounded shadow">💾 Speichern</button>
+                </td>`;
+            return tr;
         }
 
         function renderAdminOrders() {
-            const tbody = document.getElementById('adminOrdersTable');
-            const filterElem = document.getElementById('filterTime');
-            if (!tbody || !filterElem) return;
+            const tbody = $('adminOrdersTable');
+            const filter = $('filterTime').value;
 
-            const filter = filterElem.value;
-            tbody.innerHTML = '';
+            // Cache-Einträge gelöschter Bestellungen entfernen
+            const existing = new Set(orders.map(o => o.key));
+            [...rowCache.keys()].forEach(k => { if (!existing.has(k)) { rowCache.delete(k); dirtyKeys.delete(k); } });
 
-            const filtered = orders.filter(o => filter === 'ALL' || o.time === filter);
+            const filtered = orders
+                .filter(o => filter === 'ALL' || o.time === filter)
+                .sort((a, b) => String(a.time).localeCompare(String(b.time)) || (a.timestamp || 0) - (b.timestamp || 0));
 
+            tbody.replaceChildren();
             if (filtered.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-slate-400">Keine Bestellungen vorhanden.</td></tr>`;
                 return;
             }
 
-            filtered.sort((a,b) => a.time.localeCompare(b.time)).forEach(o => {
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-50";
-
-                let timeOptions = '';
-                TIME_SLOTS.forEach(t => {
-                    timeOptions += `<option value="${t}" ${o.time === t ? 'selected' : ''}>${t}</option>`;
-                });
-
-                tr.innerHTML = `
-                    <td class="p-3">
-                        <select id="edit_time_${o.firebaseKey}" class="text-xs font-bold border rounded p-1 bg-white">
-                            ${timeOptions}
-                        </select>
-                    </td>
-                    <td class="p-3">
-                        <input type="text" id="edit_name_${o.firebaseKey}" value="${o.name}" class="text-xs border rounded p-1 w-full bg-white">
-                    </td>
-                    <td class="p-3">
-                        <input type="text" id="edit_phone_${o.firebaseKey}" value="${o.phone}" class="text-xs border rounded p-1 w-full bg-white">
-                    </td>
-                    <td class="p-3 text-center">
-                        <input type="number" min="1" max="10" id="edit_count_${o.firebaseKey}" value="${o.count}" class="text-xs border rounded p-1 w-14 text-center bg-white font-bold">
-                    </td>
-                    <td class="p-3">
-                        <select id="edit_status_${o.firebaseKey}" class="text-[11px] border rounded px-1.5 py-1 bg-white font-bold">
-                            <option value="Offen" ${o.status==='Offen'?'selected':''}>Offen</option>
-                            <option value="Abholbereit" ${o.status==='Abholbereit'?'selected':''}>Abholbereit</option>
-                            <option value="Abgeholt" ${o.status==='Abgeholt'?'selected':''}>Abgeholt</option>
-                            <option value="Storniert" ${o.status==='Storniert'?'selected':''}>Stornieren</option>
-                        </select>
-                    </td>
-                    <td class="p-3 text-right">
-                        <button onclick="saveEditedOrder('${o.firebaseKey}')" class="bg-dlrg-red hover:bg-dlrg-darkred text-white text-[11px] font-bold px-2.5 py-1.5 rounded shadow">
-                            💾 Speichern
-                        </button>
-                    </td>
-                `;
+            filtered.forEach(o => {
+                // Zeilen mit ungespeicherten Änderungen NICHT überschreiben
+                let tr = dirtyKeys.has(o.key) ? rowCache.get(o.key) : null;
+                if (!tr) { tr = buildRow(o); rowCache.set(o.key, tr); }
                 tbody.appendChild(tr);
             });
         }
 
-        async function saveEditedOrder(firebaseKey) {
-            const timeSelect = document.getElementById(`edit_time_${firebaseKey}`);
-            const nameInput = document.getElementById(`edit_name_${firebaseKey}`);
-            const phoneInput = document.getElementById(`edit_phone_${firebaseKey}`);
-            const countInput = document.getElementById(`edit_count_${firebaseKey}`);
-            const statusSelect = document.getElementById(`edit_status_${firebaseKey}`);
+        function markDirty(tr) {
+            dirtyKeys.add(tr.dataset.key);
+            tr.classList.add('bg-amber-50');
+            tr.querySelector('[data-action="reset"]').classList.remove('hidden');
+        }
 
-            if (!timeSelect || !nameInput || !phoneInput || !countInput || !statusSelect) {
-                alert("Fehler: Konnte die Formulardaten nicht auslesen.");
-                return;
-            }
+        async function saveEditedOrder(tr) {
+            const key = tr.dataset.key;
+            const old = orders.find(o => o.key === key);
+            if (!old) { showToast('Bestellung existiert nicht mehr.', false); return; }
 
-            const updatedData = {
-                time: timeSelect.value,
-                name: nameInput.value.trim(),
-                phone: phoneInput.value.trim(),
-                count: parseInt(countInput.value) || 1,
-                status: statusSelect.value
+            const field = f => tr.querySelector(`[data-field="${f}"]`).value;
+            const data = {
+                time: field('time'),
+                name: field('name').trim(),
+                phone: field('phone').trim() || '-',
+                count: parseInt(field('count'), 10),
+                status: field('status')
             };
 
-            if (!updatedData.name) {
-                alert("Der Name darf nicht leer sein!");
-                return;
-            }
+            if (!data.name) { alert('Der Name darf nicht leer sein!'); return; }
+            if (!Number.isInteger(data.count) || data.count < 1 || data.count > 500) { alert('Bitte eine gültige Portionenzahl eingeben.'); return; }
 
-            await updateOrderInFirebase(firebaseKey, updatedData);
+            const updates = {};
+            Object.entries(data).forEach(([k, v]) => updates[`orders/${key}/${k}`] = v);
+            if (old.time !== data.time) updates[`public/slots/${old.time}/${key}`] = null;
+            updates[`public/slots/${data.time}/${key}`] = data.status === 'Storniert' ? null : data.count;
+
+            const btn = tr.querySelector('[data-action="save"]');
+            btn.disabled = true;
+            try {
+                await update(ref(db), updates);
+                dirtyKeys.delete(key);
+                rowCache.delete(key);
+                renderAdminOrders();
+                showToast('Gespeichert ✓');
+            } catch (err) {
+                console.error('Fehler beim Aktualisieren:', err);
+                btn.disabled = false;
+                showToast('Speichern fehlgeschlagen!', false);
+            }
         }
 
         async function clearAllData() {
-            if (confirm("Möchten Sie wirklich ALLE Bestellungen aus der Online-Datenbank löschen?")) {
-                await fetch(`${FIREBASE_URL}/orders.json`, { method: 'DELETE' });
-                await fetchDataFromFirebase();
+            const answer = prompt('Wirklich ALLE Bestellungen unwiderruflich löschen?\nZur Bestätigung bitte LÖSCHEN eintippen:');
+            if (answer !== 'LÖSCHEN') return;
+            try {
+                await update(ref(db), { orders: null, 'public/slots': null });
+                dirtyKeys.clear();
+                rowCache.clear();
+                showToast('Alle Bestellungen gelöscht');
+            } catch (err) {
+                console.error(err);
+                showToast('Löschen fehlgeschlagen!', false);
             }
         }
 
         function exportCSV() {
-            let csv = "Uhrzeit;Name;Telefon;Portionen;Status\n";
-            orders.forEach(o => {
-                csv += `${o.time};"${o.name}";"${o.phone}";${o.count};${o.status}\n`;
+            const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const fmt = ts => ts ? new Date(ts).toLocaleString('de-DE') : '';
+            const rows = [...orders].sort((a, b) => String(a.time).localeCompare(String(b.time)) || (a.timestamp || 0) - (b.timestamp || 0));
+            let csv = "Uhrzeit;Name;Telefon;Portionen;Status;Bestellt am\n";
+            rows.forEach(o => {
+                csv += [o.time, o.name, o.phone, o.count, o.status, fmt(o.timestamp)].map(cell).join(';') + "\n";
             });
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const blob = new Blob(["﻿" + csv], { type: 'text/csv;charset=utf-8;' }); // BOM für Umlaute in Excel
             const link = document.createElement("a");
             link.href = URL.createObjectURL(blob);
             link.download = "Lakefleisch_Reservierungen_2026.csv";
             link.click();
+            URL.revokeObjectURL(link.href);
         }
+
+        // ------------------------------------------------------------------
+        // Event-Handler verbinden
+        // ------------------------------------------------------------------
+        populateFilterOptions();
+        $('headerBtn').addEventListener('click', handleHeaderBtnClick);
+        $('bookingForm').addEventListener('submit', handleBookingSubmit);
+        $('qtyMinus').addEventListener('click', () => changeQuantity(-1));
+        $('qtyPlus').addEventListener('click', () => changeQuantity(1));
+        $('newOrderBtn').addEventListener('click', resetOrderForm);
+        $('authForm').addEventListener('submit', handleLogin);
+        $('authCancelBtn').addEventListener('click', () => { openAdminAfterLogin = false; closeAuthModal(); });
+        $('logoutBtn').addEventListener('click', handleLogout);
+        $('capEditorBtn').addEventListener('click', toggleCapEditor);
+        $('capSaveBtn').addEventListener('click', saveCapacities);
+        $('rebuildBtn').addEventListener('click', rebuildPublicSlots);
+        $('filterTime').addEventListener('change', renderAdminOrders);
+        $('csvBtn').addEventListener('click', exportCSV);
+        $('clearAllBtn').addEventListener('click', clearAllData);
+
+        const tbody = $('adminOrdersTable');
+        const onEdit = e => { const tr = e.target.closest('tr[data-key]'); if (tr && e.target.dataset.field) markDirty(tr); };
+        tbody.addEventListener('input', onEdit);
+        tbody.addEventListener('change', onEdit);
+        tbody.addEventListener('click', e => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const tr = btn.closest('tr[data-key]');
+            if (btn.dataset.action === 'save') saveEditedOrder(tr);
+            if (btn.dataset.action === 'reset') {
+                dirtyKeys.delete(tr.dataset.key);
+                rowCache.delete(tr.dataset.key);
+                renderAdminOrders();
+            }
+        });
+
+        window.addEventListener('beforeunload', e => {
+            if (dirtyKeys.size) { e.preventDefault(); e.returnValue = ''; }
+        });
     </script>
 </body>
 </html>
